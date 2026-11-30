@@ -1895,52 +1895,100 @@ case 'p1': {
   break;
 }
         // ────────────────── MENU COMMAND ──────────────────
+        
         case 'menu':
         case 'help':
         case 'panel': {
-          await socket.sendMessage(from, { react: { text: "🌸", key: msg.key } });
+          try {
+            await socket.sendMessage(from, {
+              react: { text: "🖤", key: msg.key }
+            });
+          } catch (e) {}
+
           const uptime = process.uptime();
-          const runtime = `${Math.floor(uptime / 3600)}h ${Math.floor((uptime % 3600) / 60)}m`;
-          const ramUsage = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(1);
+          const hours = Math.floor(uptime / 3600);
+          const minutes = Math.floor((uptime % 3600) / 60);
+          const runtime = `${hours}h ${minutes}m`;
 
-          const mainText = `*│* 🌸 *${botName}* 
-*╭─────────────···▸*
-*│* 👤 *User:* @${senderNumber}
-*│* ⏱️ *Uptime:* ${runtime}
-*│* 💾 *RAM:* ${ramUsage} MB
-*│* 🔣 *Prefix:* \`${prefix}\`
-*╰──────────────···▸*
+          const ramUsage = (
+            process.memoryUsage().heapUsed / 1024 / 1024
+          ).toFixed(1);
 
+          const mainText = `
+╭━━━〔 🖤 𝑪𝑹𝑰𝑴𝑰𝑵𝑨𝑳 𝑴𝑫 〕━━━╮
+┃
+┃      ⚡ *𝑽𝟑 𝑼𝑳𝑻𝑹𝑨 𝑬𝑫𝑰𝑻𝑰𝑶𝑵*
+┃      👑 *𝑻𝑯𝑬 𝑩𝑶𝑻 𝑰𝑺 𝑩𝑨𝑪𝑲*
+┃
+╭━━━━━━━━━━━━━━━━━━╮
+┃ 👤 *USER*    : @${senderNumber}
+┃ 👑 *OWNER*   : ${config.OWNER_NAME}
+┃ ⏳ *UPTIME*  : ${runtime}
+┃ 💾 *RAM*     : ${ramUsage} MB
+┃ 🔣 *PREFIX*  : ${prefix}
+┃ 🚀 *VERSION* : PRO
+╰━━━━━━━━━━━━━━━━━━╯
 
 🔢 *𝑹𝑬𝑷𝑳𝒀 𝑾𝑰𝑻𝑯 𝑨 𝑵𝑼𝑴𝑩𝑬𝑹*
 
-╭━━━〔 🖤 𝑪𝑹𝑰𝑴𝑰𝑵𝑨𝑳 𝑴𝑫 🖤 〕━━━╮
+╭━━━〔 📂 𝑴𝑨𝑰𝑵 𝑴𝑬𝑵𝑼 〕━━━╮
 ┃
-┃  『 📂 𝑪𝑶𝑴𝑴𝑨𝑵𝑫 𝑪𝑨𝑻𝑬𝑮𝑶𝑹𝑰𝑬𝑺 』
+┃  ❶ 📥 *DOWNLOAD MENU*
+┃     Reply: 1
 ┃
-┃  ➊ 📥 𝑫𝑶𝑾𝑵𝑳𝑶𝑨𝑫𝑬𝑹𝑺
-┃  ➋ 🛡️ 𝑮𝑹𝑶𝑼𝑷 𝑴𝑨𝑵𝑨𝑮𝑬𝑴𝑬𝑵𝑻
-┃  ➌ 🛠️ 𝑼𝑻𝑰𝑳𝑰𝑻𝑰𝑬𝑺 & 𝑻𝑶𝑶𝑳𝑺
-┃  ➍ 🎭 𝑭𝑼𝑵 & 𝑮𝑨𝑴𝑬𝑺
-┃  ➎ ⚙️ 𝑩𝑶𝑻 𝑺𝑬𝑻𝑻𝑰𝑵𝑮𝑺
-┃  ➏ 📢 𝑪𝑯𝑨𝑵𝑵𝑬𝑳 𝑺𝑼𝑰𝑻𝑬
-┃  ➐ 🎨 𝑩𝑶𝑻 𝑪𝑼𝑺𝑻𝑶𝑴𝑰𝒁𝑨𝑻𝑰𝑶𝑵
+┃  ❷ 🛡️ *GROUP MANAGEMENT*
+┃     Reply: 2
+┃
+┃  ❸ 🛠️ *UTILITIES & TOOLS*
+┃     Reply: 3
+┃
+┃  ❹ 🎭 *FUN & GAMES*
+┃     Reply: 4
+┃
+┃  ❺ ⚙️ *BOT SETTINGS*
+┃     Reply: 5
+┃
+┃  ❻ 📢 *CHANNEL SUITE*
+┃     Reply: 6
+┃
+┃  ❼ 🎨 *BOT CUSTOMIZATION*
+┃     Reply: 7
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━╯
 
 💡 *𝑸𝑼𝑰𝑪𝑲 𝑨𝑪𝑻𝑰𝑶𝑵*
-> 𝑹𝒆𝒑𝒍𝒚 𝒘𝒊𝒕𝒉 𝒂 𝒏𝒖𝒎𝒃𝒆𝒓 𝒇𝒓𝒐𝒎 1–7 𝒕𝒐 𝒐𝒑𝒆𝒏 𝒂 𝒄𝒂𝒕𝒆𝒈𝒐𝒓𝒚.
+> 𝑹𝒆𝒑𝒍𝒚 𝒘𝒊𝒕𝒉 𝒂 𝒏𝒖𝒎𝒃𝒆𝒓 1–7
+> 𝑻𝒐 𝒐𝒑𝒆𝒏 𝒕𝒉𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒍𝒊𝒔𝒕.
 
-${botFooter}`.trim()
+🖤 *𝑪𝑹𝑰𝑴𝑰𝑵𝑨𝑳 𝑴𝑫*
+⚡ *𝑵𝑬𝑽𝑬𝑹 𝑮𝑶𝑬𝑺 𝑫𝑶𝑾𝑵*
 
-          const sentMenu = await sendFancyMsg(socket, from, {
-            image: { url: botLogo },
-            caption: mainText,
-            mentions: [nowsender]
-          }, msg, userCfg);
+${botFooter}`.trim();
 
-          // always arm number-reply, even if the send fell back to text
-          userMenuState.set(from, { id: sentMenu?.key?.id || null, timestamp: Date.now() });
+          let sentMenu;
+
+          try {
+            sentMenu = await sendFancyMsg(socket, from, {
+              image: { url: botLogo },
+              caption: mainText,
+              mentions: [nowsender]
+            }, msg, userCfg);
+          } catch (err) {
+            console.error("Menu send error:", err);
+
+            sentMenu = await socket.sendMessage(from, {
+              text: mainText,
+              contextInfo: {
+                mentionedJid: [nowsender]
+              }
+            }, { quoted: msg });
+          }
+
+          userMenuState.set(from, {
+            id: sentMenu?.key?.id || null,
+            timestamp: Date.now()
+          });
+
           break;
         }
 
