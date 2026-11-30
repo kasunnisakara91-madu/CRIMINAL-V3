@@ -1,0 +1,8 @@
+{
+  "name": "google-img-scrap",
+  "version": "1.1.8",
+  "description": "Safe local no-op replacement for the delisted/malicious google-img-scrap package (GHSA-mwh7-p59x-2f4g).",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js"
+}
