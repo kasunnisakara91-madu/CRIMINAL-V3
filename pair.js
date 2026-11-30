@@ -661,6 +661,208 @@ ${botFooter}`;
 
     try {
       switch (command) {
+
+          
+case 'menu':
+case 'help':
+case 'panel': {
+    const uptime = process.uptime();
+    const hours = Math.floor(uptime / 3600);
+    const minutes = Math.floor((uptime % 3600) / 60);
+    const ram = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(1);
+
+    const logo = 'https://files.catbox.moe/i1eg3t.png';
+
+    const menuText = `
+╭━━━〔 🌿 *${botName}* 〕━━━╮
+┃
+┃ 👤 User: @${senderNumber}
+┃ ⏱️ Uptime: ${hours}h ${minutes}m
+┃ 💾 RAM: ${ram} MB
+┃ 🔣 Prefix: ${prefix}
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+
+╭━━━〔 🌸 *CRIMINAL MD* 🌸 〕━━━╮
+┃
+┃  📂 *COMMAND CATEGORIES*
+┃
+┃  ➊ 📥 Downloader Menu
+┃  ➋ 🛡️ Group Management
+┃  ➌ 🛠️ Utilities & Tools
+┃  ➍ 🎭 Fun & Games
+┃  ➎ ⚙️ Bot Settings
+┃  ➏ 📢 Channel Suite
+┃  ➐ 🎨 Bot Customization
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+
+💡 *HOW TO USE*
+Reply to this message with a number
+from 1 to 7 to open a category.
+
+${botFooter}
+`.trim();
+
+    await socket.sendMessage(from, {
+        image: { url: logo },
+        caption: menuText,
+        mentions: [nowsender]
+    }, { quoted: msg });
+
+    break;
+}
+
+case '1': {
+    const text = `
+╭━━〔 📥 *DOWNLOAD MENU* 〕━━╮
+┃
+┃ 🎵 ${prefix}song
+┃ 🎬 ${prefix}video
+┃ 🎵 ${prefix}tiktok
+┃ 📘 ${prefix}fb
+┃ 📷 ${prefix}ig
+┃ 📌 ${prefix}pin
+┃ 🌐 ${prefix}tourl
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+${botFooter}`;
+
+    await socket.sendMessage(from, {
+        image: { url: 'https://files.catbox.moe/i1eg3t.png' },
+        caption: text
+    }, { quoted: msg });
+    break;
+}
+
+case '2': {
+    const text = `
+╭━━〔 🛡️ *GROUP MENU* 〕━━╮
+┃
+┃ ${prefix}tagall
+┃ ${prefix}hidetag
+┃ ${prefix}promote
+┃ ${prefix}demote
+┃ ${prefix}kick
+┃ ${prefix}mute
+┃ ${prefix}unmute
+┃ ${prefix}glink
+┃ ${prefix}antilink on/off
+┃ ${prefix}welcome on/off
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+${botFooter}`;
+
+    await socket.sendMessage(from, {
+        image: { url: 'https://files.catbox.moe/i1eg3t.png' },
+        caption: text
+    }, { quoted: msg });
+    break;
+}
+
+case '3': {
+    const text = `
+╭━━〔 🛠️ *UTILITIES MENU* 〕━━╮
+┃
+┃ ${prefix}vv
+┃ ${prefix}savestatus
+┃ ${prefix}sticker
+┃ ${prefix}take
+┃ ${prefix}jid
+┃ ${prefix}userinfo
+┃ ${prefix}addreply
+┃ ${prefix}delreply
+┃ ${prefix}listreply
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+${botFooter}`;
+
+    await socket.sendMessage(from, {
+        image: { url: 'https://files.catbox.moe/i1eg3t.png' },
+        caption: text
+    }, { quoted: msg });
+    break;
+}
+
+case '4': {
+    const text = `
+╭━━〔 🎭 *FUN & GAMES* 〕━━╮
+┃
+┃ ${prefix}ship
+┃ ${prefix}joke
+┃ ${prefix}fact
+┃ ${prefix}dare
+┃ ${prefix}truth
+┃ ${prefix}rps
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+${botFooter}`;
+
+    await socket.sendMessage(from, {
+        image: { url: 'https://files.catbox.moe/i1eg3t.png' },
+        caption: text
+    }, { quoted: msg });
+    break;
+}
+
+case '5': {
+    const text = `
+╭━━〔 ⚙️ *BOT SETTINGS* 〕━━╮
+┃
+┃ ${prefix}mode public/private
+┃ ${prefix}setprefix
+┃ ${prefix}autoview on/off
+┃ ${prefix}autolike on/off
+┃ ${prefix}setname
+┃ ${prefix}setbio
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+${botFooter}`;
+
+    await socket.sendMessage(from, {
+        image: { url: 'https://files.catbox.moe/i1eg3t.png' },
+        caption: text
+    }, { quoted: msg });
+    break;
+}
+
+case '6': {
+    const text = `
+╭━━〔 📢 *CHANNEL MENU* 〕━━╮
+┃
+┃ ${prefix}follow
+┃ ${prefix}channelinfo
+┃ ${prefix}newsletter
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+${botFooter}`;
+
+    await socket.sendMessage(from, {
+        image: { url: 'https://files.catbox.moe/i1eg3t.png' },
+        caption: text
+    }, { quoted: msg });
+    break;
+}
+
+case '7': {
+    const text = `
+╭━━〔 🎨 *BOT CUSTOMIZATION* 〕━━╮
+┃
+┃ ${prefix}setmenu
+┃ ${prefix}setlogo
+┃ ${prefix}setfooter
+┃ ${prefix}setname
+┃
+╰━━━━━━━━━━━━━━━━━━╯
+${botFooter}`;
+
+    await socket.sendMessage(from, {
+        image: { url: 'https://files.catbox.moe/i1eg3t.png' },
+        caption: text
+    }, { quoted: msg });
+    break;
+}
+
 // ====================================================
           // ────────────────── MUSIC DOWNLOADER (HEROKU API) ──────────────────
         case 'music':
@@ -1896,9 +2098,9 @@ case 'p1': {
 }
         // ────────────────── MENU COMMAND ──────────────────
         
-        case 'menu':
-        case 'help':
-        case 'panel': {
+        case 'menu1':
+        case 'help1':
+        case 'panel1': {
           try {
             await socket.sendMessage(from, {
               react: { text: "🖤", key: msg.key }
