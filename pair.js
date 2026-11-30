@@ -548,6 +548,119 @@ function setupCommandHandlers(socket, number) {
 
     try {
       switch (command) {
+
+          
+        // ───────────── CRIMINAL MD V3 MENU ─────────────
+        case 'menu':
+        case 'help':
+        case 'panel': {
+          try {
+            await socket.sendMessage(from, {
+              react: {
+                text: "🖤",
+                key: msg.key
+              }
+            });
+          } catch (e) {
+            console.log("Menu reaction error:", e.message);
+          }
+
+          const uptime = process.uptime();
+          const hours = Math.floor(uptime / 3600);
+          const minutes = Math.floor((uptime % 3600) / 60);
+          const runtime = `${hours}h ${minutes}m`;
+
+          const ramUsage = (
+            process.memoryUsage().heapUsed / 1024 / 1024
+          ).toFixed(1);
+
+          const mainText = `
+╭━━━〔 🌸 𝑪𝑹𝑰𝑴𝑰𝑵𝑨𝑳 𝑴𝑫 〕━━━╮
+
+       ⚡ *𝑽𝟑 𝑼𝑳𝑻𝑹𝑨 𝑺𝑻𝒀𝑳𝑬*
+       🌿 *𝑾𝑬𝑳𝑪𝑶𝑴𝑬 𝑻𝑶 𝑪𝑹𝑰𝑴𝑰𝑵𝑨𝑳*
+
+╭━━━━━━━━━━━━━━━━━━╮
+┃ 👤 *𝑼𝑺𝑬𝑹*     : @${senderNumber}
+┃ 👑 *𝑴𝑨𝑺𝑻𝑬𝑹*   : ${config.OWNER_NAME}
+┃ ⏳ *𝑼𝑷𝑻𝑰𝑴𝑬*  : ${runtime}
+┃ 💾 *𝑹𝑨𝑴*      : ${ramUsage} MB
+┃ 🔣 *𝑷𝑹𝑬𝑭𝑰𝑿*  : ${prefix}
+┃ 🚀 *𝑽𝑬𝑹𝑺𝑰𝑶𝑵* : PRO
+╰━━━━━━━━━━━━━━━━━━╯
+
+🔢 *𝑹𝑬𝑷𝑳𝒀 𝑾𝑰𝑻𝑯 𝑨 𝑵𝑼𝑴𝑩𝑬𝑹*
+
+╭━━━〔 📂 𝑪𝑶𝑴𝑴𝑨𝑵𝑫 𝑪𝑨𝑻𝑬𝑮𝑶𝑹𝑰𝑬𝑺 〕━━━╮
+┃
+┃  ➊ 📥 *𝑫𝑶𝑾𝑵𝑳𝑶𝑨𝑫𝑬𝑹𝑺*
+┃
+┃  ➋ 🛡️ *𝑮𝑹𝑶𝑼𝑷 𝑴𝑨𝑵𝑨𝑮𝑬𝑴𝑬𝑵𝑻*
+┃
+┃  ➌ 🛠️ *𝑼𝑻𝑰𝑳𝑰𝑻𝑰𝑬𝑺 & 𝑻𝑶𝑶𝑳𝑺*
+┃
+┃  ➍ 🎭 *𝑭𝑼𝑵 & 𝑮𝑨𝑴𝑬𝑺*
+┃
+┃  ➎ ⚙️ *𝑩𝑶𝑻 𝑺𝑬𝑻𝑻𝑰𝑵𝑮𝑺*
+┃
+┃  ➏ 📢 *𝑪𝑯𝑨𝑵𝑵𝑬𝑳 𝑺𝑼𝑰𝑻𝑬*
+┃
+┃  ➐ 🎨 *𝑩𝑶𝑻 𝑪𝑼𝑺𝑻𝑶𝑴𝑰𝒁𝑨𝑻𝑰𝑶𝑵*
+┃
+╰━━━━━━━━━━━━━━━━━━━━━━━━━━╯
+
+💡 *𝑸𝑼𝑰𝑪𝑲 𝑨𝑪𝑻𝑰𝑶𝑵*
+> 𝑹𝒆𝒑𝒍𝒚 𝒘𝒊𝒕𝒉 𝒂 𝒏𝒖𝒎𝒃𝒆𝒓 𝒇𝒓𝒐𝒎 1–7
+> 𝑻𝒐 𝒐𝒑𝒆𝒏 𝒕𝒉𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒄𝒂𝒕𝒆𝒈𝒐𝒓𝒚.
+
+🖤 *𝑪𝑹𝑰𝑴𝑰𝑵𝑨𝑳 𝑴𝑫*
+⚡ *𝑵𝑬𝑽𝑬𝑹 𝑮𝑶𝑬𝑺 𝑫𝑶𝑾𝑵*
+
+${botFooter}`.trim();
+
+          const logoUrl =
+            config.DEFAULT_LOGO ||
+            botLogo;
+
+          let sentMenu;
+
+          try {
+            sentMenu = await sendFancyMsg(
+              socket,
+              from,
+              {
+                image: { url: logoUrl },
+                caption: mainText,
+                mentions: [nowsender]
+              },
+              msg,
+              userCfg
+            );
+          } catch (imageError) {
+            console.error("Menu image send failed:", imageError);
+
+            sentMenu = await socket.sendMessage(
+              from,
+              {
+                text: mainText,
+                contextInfo: {
+                  mentionedJid: [nowsender]
+                }
+              },
+              { quoted: msg }
+            );
+          }
+
+          if (sentMenu?.key?.id) {
+            userMenuState.set(from, {
+              id: sentMenu.key.id,
+              timestamp: Date.now()
+            });
+          }
+
+          break;
+        }
+
 // ====================================================
           // ────────────────── MUSIC DOWNLOADER (HEROKU API) ──────────────────
         case 'music':
