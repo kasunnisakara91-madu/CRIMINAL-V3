@@ -1822,7 +1822,10 @@ ${botFooter}`.trim()
 
           
 const sentMenu = await socket.sendMessage(from, {
-  text: mainText,
+  image: {
+    url: config.DEFAULT_LOGO
+  },
+  caption: mainText,
   contextInfo: {
     mentionedJid: [nowsender]
   }
@@ -3366,7 +3369,10 @@ ${botFooter}`.trim();
 
           
 await socket.sendMessage(from, {
-  text: aliveCard,
+  image: {
+    url: config.DEFAULT_LOGO
+  },
+  caption: aliveCard,
   contextInfo: {
     mentionedJid: [nowsender]
   }
