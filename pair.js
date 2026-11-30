@@ -63,7 +63,7 @@ const config = {
   OWNER_NAME: '𝘔𝘢𝘥𝘶 🪻||© 𝐃ᴄᴛ 𝗖ʀɪᴍɪɴᴀʟ 𝐌𝙳 ||🌸',
   NEWSLETTER_JID: '120363144038483540@newsletter',
   NEWSLETTER_NAME: '© 𝐃ᴄᴛ 𝗖ʀɪᴍɪɴᴀʟ 𝐌𝙳 ||🌸',
-  DEFAULT_LOGO: 'https://i.ibb.co/S4K5YgGW/file-00000000c4e8821185b5e53887493382.png',
+  DEFAULT_LOGO: 'https://files.catbox.moe/i1eg3t.png',
   BOT_FOOTER: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴄʀɪᴍɪɴᴀʟ-ᴍᴅ*',
   API_YT_ALL_URL: 'https://nexoraapi.laksidunimsara.com/api/youtube/all',
   NEXORA_API_KEY: 'lakiya_46d6ceb9bed1f0de0181c9d6c91cbe05bdba0bb16d3498b46a61f118f4b40f37',
@@ -1759,7 +1759,7 @@ case 'p1': {
   let thumbBuffer = null;
   try {
     const axios = require('axios');
-    const imgUrl = botLogo || config.DEFAULT_LOGO || 'https://i.ibb.co/cS3MjzWj/IMG-20260707-WA0014.jpg';
+    const imgUrl = botLogo || config.DEFAULT_LOGO || 'https://files.catbox.moe/i1eg3t.png';
     const response = await axios.get(imgUrl, { responseType: 'arraybuffer' });
     thumbBuffer = Buffer.from(response.data);
   } catch (e) {
