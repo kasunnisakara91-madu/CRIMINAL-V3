@@ -1820,11 +1820,13 @@ case 'p1': {
 
 ${botFooter}`.trim()
 
-          const sentMenu = await sendFancyMsg(socket, from, {
-            image: { url: botLogo },
-            caption: mainText,
-            mentions: [nowsender]
-          }, msg, userCfg);
+          
+const sentMenu = await socket.sendMessage(from, {
+  text: mainText,
+  contextInfo: {
+    mentionedJid: [nowsender]
+  }
+}, { quoted: msg });
 
           if (sentMenu?.key?.id) {
             userMenuState.set(from, { id: sentMenu.key.id, timestamp: Date.now() });
@@ -3362,11 +3364,13 @@ ${botFooter}`;
 
 ${botFooter}`.trim();
 
-          await sendFancyMsg(socket, from, {
-            image: { url: botLogo },
-            caption: aliveCard,
-            mentions: [nowsender]
-          }, msg, userCfg);
+          
+await socket.sendMessage(from, {
+  text: aliveCard,
+  contextInfo: {
+    mentionedJid: [nowsender]
+  }
+}, { quoted: msg });
           break;
         }
 
