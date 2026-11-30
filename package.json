@@ -8,7 +8,7 @@
   },
   "overrides": {
     "jimp": "^0.16.1",
-    "google-img-scrap": "1.1.8"
+    "google-img-scrap": "npm:@ckknight/empty@*"
   },
   "dependencies": {
     "@distube/ytdl-core": "^4.16.12",
