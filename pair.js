@@ -5,6 +5,8 @@
 const { Ytdl, Quality } = require('@distube/ytdl-core');
 const ffmpegPath = require('ffmpeg-static');
 
+const ffmpegPath = require('@ffmpeg-installer/ffmpeg').path;
+
 const ytdl = new Ytdl();
 
 ffmpeg.setFfmpegPath(ffmpegPath);
@@ -49,7 +51,6 @@ const {
 } = require('@itsliaaa/baileys');
 
 // ───────────────────── FFMPEG SETUP ───────────────────────────
-const ffmpegPath = require('@ffmpeg-installer/ffmpeg').path;
 const ffmpeg = require('fluent-ffmpeg');
 ffmpeg.setFfmpegPath(ffmpegPath);
 
