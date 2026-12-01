@@ -2,6 +2,8 @@
 // 𝘔𝘈𝘋𝘜𝘚𝘈𝘕𝘒𝘈 𝘕𝘌𝘞 𝘔𝘖𝘝𝘐𝘌 𝘉𝘖𝘛 𝘊𝘈𝘚𝘌 𝘊𝘖𝘓𝘓𝘌𝘊𝘛𝘐𝘖𝘕 (#𝘗𝘙𝘖𝘍𝘐𝘟 ) 𝘈𝘐
 // ====================================================
 
+const ytdl = require('@distube/ytdl-core');
+const ffmpegPath = require('ffmpeg-static');
 const express = require('express');
 const fs = require('fs-extra');
 const path = require('path');
@@ -661,7 +663,104 @@ ${botFooter}`;
     }
 
     try {
-      switch (command) {
+  const args = body.trim().split(/\s+/).slice(1);
+
+  switch (command) {
+      case 'song':
+case 'play': {
+  try {
+    const query = args.join(' ').trim();
+
+    if (!query) {
+      return socket.sendMessage(from, {
+        text: '🎵 Please provide a song name!\n\nExample: .song Shape of You'
+      }, { quoted: msg });
+    }
+
+    await socket.sendMessage(from, {
+      react: {
+        text: '🎧',
+        key: msg.key
+      }
+    });
+
+    await socket.sendMessage(from, {
+      text: `🔎 Searching song...\n\n🎵 ${query}`
+    }, { quoted: msg });
+
+    // YouTube search
+    const search = await yts(query);
+    const video = search.videos?.[0];
+
+    if (!video) {
+      return socket.sendMessage(from, {
+        text: '❌ Song not found!'
+      }, { quoted: msg });
+    }
+
+    const tempDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), 'song-')
+    );
+
+    const inputFile = path.join(tempDir, 'audio.webm');
+    const outputFile = path.join(tempDir, 'audio.mp3');
+
+    try {
+      // Download audio
+      const stream = ytdl(video.url, {
+        filter: 'audioonly',
+        quality: 'highestaudio'
+      });
+
+      await new Promise((resolve, reject) => {
+        const output = fs.createWriteStream(inputFile);
+
+        stream.pipe(output);
+
+        stream.on('error', reject);
+        output.on('error', reject);
+        output.on('finish', resolve);
+      });
+
+      // Convert to MP3
+      await new Promise((resolve, reject) => {
+        ffmpeg(inputFile)
+          .noVideo()
+          .audioCodec('libmp3lame')
+          .audioBitrate(128)
+          .format('mp3')
+          .save(outputFile)
+          .on('end', resolve)
+          .on('error', reject);
+      });
+
+      const audioBuffer = fs.readFileSync(outputFile);
+
+      await socket.sendMessage(from, {
+        audio: audioBuffer,
+        mimetype: 'audio/mpeg',
+        fileName: `${video.title}.mp3`,
+        ptt: false
+      }, { quoted: msg });
+
+      await socket.sendMessage(from, {
+        text: `🎵 *${video.title}*\n\n⏱️ Duration: ${video.timestamp || 'Unknown'}\n\n✅ Download completed`
+      }, { quoted: msg });
+
+    } finally {
+      fs.removeSync(tempDir);
+    }
+
+  } catch (error) {
+    console.error('SONG ERROR:', error);
+
+    await socket.sendMessage(from, {
+      text: '❌ Song download failed!\n\nTry another song.'
+    }, { quoted: msg });
+  }
+
+  break;
+                             }
 
           
 case '1': {
