@@ -2,8 +2,13 @@
 // 𝘔𝘈𝘋𝘜𝘚𝘈𝘕𝘒𝘈 𝘕𝘌𝘞 𝘔𝘖𝘝𝘐𝘌 𝘉𝘖𝘛 𝘊𝘈𝘚𝘌 𝘊𝘖𝘓𝘓𝘌𝘊𝘛𝘐𝘖𝘕 (#𝘗𝘙𝘖𝘍𝘐𝘟 ) 𝘈𝘐
 // ====================================================
 
-const ytdl = require('@distube/ytdl-core');
+const { Ytdl, Quality } = require('@distube/ytdl-core');
 const ffmpegPath = require('ffmpeg-static');
+const ffmpeg = require('fluent-ffmpeg');
+
+const ytdl = new Ytdl();
+
+ffmpeg.setFfmpegPath(ffmpegPath);
 const express = require('express');
 const fs = require('fs-extra');
 const path = require('path');
