@@ -4,7 +4,6 @@
 
 const { Ytdl, Quality } = require('@distube/ytdl-core');
 const ffmpegPath = require('ffmpeg-static');
-const ffmpeg = require('fluent-ffmpeg');
 
 const ytdl = new Ytdl();
 
